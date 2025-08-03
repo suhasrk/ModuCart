@@ -1,0 +1,1 @@
+declare module '@modu-cart/parcel-product-details';

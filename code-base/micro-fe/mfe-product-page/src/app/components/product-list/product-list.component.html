@@ -1,0 +1,51 @@
+<app-category-filter></app-category-filter>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4 mb-8">
+  <a
+    *ngFor="let product of renderedProductList"
+    (click)="onProductClick(product)"
+    class="block rounded-lg p-4 shadow-sm shadow-indigo-100 bg-white transform transition duration-300 hover:scale-105 hover:z-20 relative hover:shadow-lg hover:shadow-indigo-200"
+  >
+    <img
+      [alt]="product.title"
+      [src]="product.image"
+      class="h-48 w-full object-contain rounded-md bg-gray-50"
+    />
+
+    <div class="mt-4">
+      <dl>
+        <div>
+          <dt class="sr-only">Price</dt>
+          <dd class="text-sm text-gray-500">{{ product.price | currencyConverter : 'RUPEE' }}</dd>
+        </div>
+        <div>
+          <dt class="sr-only">Title</dt>
+          <dd class="font-medium text-gray-800">{{ product.title }}</dd>
+        </div>
+      </dl>
+
+      <div class="mt-4 flex items-center gap-6 text-xs">
+        <div class="inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-indigo-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <div>
+            <p class="text-gray-500">Rating</p>
+            <p class="font-medium">{{ product.rating.rate }} ⭐</p>
+          </div>
+        </div>
+
+        <div class="inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-indigo-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+          <div>
+            <p class="text-gray-500">Stock</p>
+            <p class="font-medium">{{ product.rating.count }} units</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </a>
+</div>

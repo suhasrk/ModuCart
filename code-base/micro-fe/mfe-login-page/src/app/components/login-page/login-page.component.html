@@ -1,0 +1,57 @@
+<section class="min-h-[calc(100vh-60px)] bg-white grid lg:grid-cols-2">
+    <!-- Left Section: MFE App Info -->
+    <div class="flex items-center justify-center px-8 py-12 sm:px-12 bg-white">
+        <div class="max-w-prose text-center">
+            <h1 class="text-5xl font-bold text-gray-900 mb-2">
+                ModuCart
+            </h1>
+            <p class="text-lg font-medium text-teal-600 mb-6">
+                E-Commerce Decoupled, Delivered.
+            </p>
+
+            <p class="text-base text-gray-700 sm:text-lg leading-relaxed">
+                ModuCart is a modular e-commerce platform built using Angular and Single-SPA.
+                It leverages microfrontend architecture to enable independent deployment and scaling of product listing,
+                cart management, and checkout experiences across teams.
+            </p>
+
+            <p class="mt-4 text-base text-gray-700 sm:text-lg leading-relaxed">
+                Enjoy seamless integration, fast performance, and flexible development powered by modern frontend
+                architecture.
+            </p>
+        </div>
+    </div>
+    
+    <!-- Right Section: Login Form -->
+     
+    <div class="flex items-center justify-center bg-gray-100 px-8 py-12 sm:px-12">
+        <div class="w-full max-w-md space-y-6">
+            <p *ngIf="showLoginError" class="text-sm text-red-600">
+            Username or password did not match. Please try again.
+            </p>
+            <h2 class="text-2xl font-semibold text-gray-800">Login to your account</h2>
+            <form [formGroup]="loginForm" class="space-y-4" (ngSubmit)="onSubmit()">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">
+                        Username
+                    </label>
+                    <input type="text" id="username" formControlName="username"
+                        class="mt-1 w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-sm shadow-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                </div>
+
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">
+                        Password
+                    </label>
+                    <input type="password" id="password" formControlName="password"
+                        class="mt-1 w-full rounded-md border border-gray-300 bg-white px-4 py-2 text-sm shadow-sm focus:border-teal-500 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+                </div>
+
+                <button type="submit"
+                    class="w-full rounded-md bg-teal-600 px-4 py-2 text-sm font-medium text-white shadow hover:bg-teal-700 transition">
+                    Login
+                </button>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,65 @@
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" style="position: fixed !important"
+  role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="w-3/4 max-h-screen overflow-y-auto rounded-lg bg-white p-6 shadow-lg">
+    <div *ngIf="showDialogInfo" class="flex items-start justify-between">
+      <h2 id="modalTitle" class="text-xl font-bold text-gray-900 sm:text-2xl">
+        {{selectedProduct?.title || 'Product Details'}}
+      </h2>
+
+      <button type="button" (click)="onCloseDialog()"
+        class="-me-4 -mt-4 rounded-full p-2 text-gray-400 transition-colors hover:bg-gray-50 hover:text-gray-600 focus:outline-none"
+        aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div *ngIf="showDialogInfo" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <img [src]="selectedProduct?.image || 'https://via.placeholder.com/150' " alt=""
+        class="w-full rounded max-h-72 object-contain" />
+
+      <div>
+        <p class="text-sm text-gray-500 mb-1">
+          Category: <span class="font-medium"> {{
+            selectedProduct?.category
+            ? (selectedProduct.category.charAt(0).toUpperCase() + selectedProduct.category.slice(1))
+            : ''
+            }}</span>
+        </p>
+        <p class="text-sm text-gray-500 mb-1">
+          Rating: <span class="font-medium"> {{ selectedProduct.rating.rate}}</span> ({{selectedProduct.rating.count}}
+          reviews)
+        </p>
+        <p class="text-lg font-semibold text-gray-800 mt-2"> {{ selectedProduct.price | currency}}</p>
+
+        <p class="mt-4 text-pretty text-gray-700">
+          {{ selectedProduct?.description || 'No description available.' }}
+        </p>
+
+        <div>
+          <label for="Quantity" class="sr-only"> Quantity </label>
+
+          <div class="flex items-center rounded-sm border border-gray-200 w-1/5 mt-4">
+            <button (click)="adjustQuantityCount(false)" type="button" class="size-10 leading-10 text-gray-600 transition hover:opacity-75">
+              &minus;
+            </button>
+
+            <input type="number" id="Quantity" [(ngModel)]="productCount" name="Quantity" min="1" max="99" step="1"
+              class="h-10 w-16 border-transparent text-center [-moz-appearance:_textfield] sm:text-sm [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none" />
+
+            <button (click)="adjustQuantityCount(true)" type="button" class="size-10 leading-10 text-gray-600 transition hover:opacity-75">
+              &plus;
+            </button>
+          </div>
+        </div>
+
+        <button type="button"
+          class="mt-6 rounded bg-teal-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-teal-700"
+          (click)="onAddToCart()">
+          Add to Cart
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
